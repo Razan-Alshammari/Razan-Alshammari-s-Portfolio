@@ -30,6 +30,7 @@ a{color:inherit}
 .contact{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;color:var(--mute);font-size:16px}
 .contact span,.contact a{direction:ltr;unicode-bidi:embed;text-decoration:none}
 .contact a:hover{color:var(--gold2)}
+#phone::before{content:"";display:inline-block;width:18px;height:18px;margin-inline-end:6px;vertical-align:-3px;background:#25d366;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z'/%3E%3C/svg%3E") center/contain no-repeat}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;min-width:220px;padding:0 30px;border-radius:12px;border:1.5px solid var(--gold);color:var(--gold2);text-decoration:none;font-size:19px;font-weight:600;background:rgba(6,14,24,.55);transition:filter .2s,transform .2s}
 .btn.solid{background:var(--gold);color:#13202e}
@@ -40,12 +41,13 @@ a{color:inherit}
 .about p{margin:0;font-size:17.5px;color:var(--ink)}
 
 main{padding:46px 0 30px}
-.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:14px}
+.bar{display:flex;flex-direction:column;align-items:center;gap:18px;margin-bottom:18px;text-align:center}
+.filters{justify-content:center}
 .bar h2{font-size:clamp(30px,4vw,40px)}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{min-height:42px;padding:0 18px;border-radius:21px;border:1px solid var(--line);background:rgba(6,14,24,.6);color:var(--ink);font:500 15px Inter,Tajawal,sans-serif;cursor:pointer}
+.filters button{min-height:50px;min-width:130px;padding:0 24px;border-radius:25px;font-size:17px!important;border:1px solid var(--line);background:rgba(6,14,24,.6);color:var(--ink);font:500 15px Inter,Tajawal,sans-serif;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--gold);color:#13202e;border-color:var(--gold)}
-.note{background:rgba(216,181,110,.1);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 24px;font-size:14.5px;color:var(--mute)}
+.note{text-align:center;background:rgba(216,181,110,.1);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 24px;font-size:14.5px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-3px);border-color:var(--gold)}
@@ -87,7 +89,7 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;text-align:center}
 <div class="wrap">
   <section class="intro">
     <h1 class="sr" data-i="name">Razan Alshammari, Data Analyst</h1>
-    <div class="contact"><a id="email"></a><a id="phone"></a></div>
+    <div class="contact"><a id="email"></a><a id="phone" aria-label="WhatsApp"></a></div>
     <div class="actions">
       <a class="btn solid" href="#work" data-i="see">View dashboards</a>
       <a class="btn" id="liBtn" href="#" target="_blank" rel="noopener">LinkedIn</a>
@@ -105,7 +107,7 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;text-align:center}
   <div class="wrap">
     <div class="bar">
       <h2 data-i="work">Dashboards</h2>
-      <div class="filters" id="filters"></div>
+      <div class="filters" id="filters" role="tablist"></div>
     </div>
     <p class="note" data-i="note"></p>
     <div class="grid" id="grid"></div>
@@ -126,11 +128,11 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;text-align:center}
     en:{name:"Razan Alshammari, Data Analyst",see:"View dashboards",cv:"View my CV",aboutT:"About me",
         about:"Data Analyst and Microsoft Certified Power BI Data Analyst (PL-300) with hands-on experience in healthcare and multi-sector analytics. I have built 30+ dashboards for healthcare, sales, finance, legal, HR, training and inventory teams, using Power BI, SQL, DAX, Python, Excel and Tableau to turn raw data into clear KPIs that support better decisions.",
         work:"Dashboards",note:"All data shown is fictional sample data for demonstration only; no real or client information is published. Dashboards are view-only and cannot be downloaded or edited.",
-        all:"All",live:"Open interactive dashboard",pic:"View full size",foot:"© Razan Alshammari · Data Analyst"},
+        all:"All",live:"View",pic:"View",foot:"© Razan Alshammari · Data Analyst"},
     ar:{name:"رزان الشمري، محللة بيانات",see:"استعراض الأعمال",cv:"السيرة الذاتية",aboutT:"نبذة عني",
         about:"محللة بيانات حاصلة على شهادة مايكروسوفت Power BI Data Analyst ‏(PL‑300)، ولدي خبرة عملية في تحليل البيانات في القطاع الصحي وقطاعات متعددة. نفّذت أكثر من 30 لوحة بيانات لقطاعات الصحة والمبيعات والإدارة المالية والقانونية والموارد البشرية والتدريب والتطوير والمخزون، باستخدام Power BI وSQL وDAX وPython وExcel وTableau، لتحويل البيانات إلى مؤشرات واضحة تدعم اتخاذ القرار.",
         work:"لوحات البيانات",note:"جميع البيانات المعروضة وهمية لأغراض العرض فقط، ولم يتم نشر أي معلومات حقيقية. اللوحات للعرض والتفاعل فقط، ولا يمكن تنزيلها أو تعديلها.",
-        all:"الكل",live:"فتح اللوحة التفاعلية",pic:"عرض بالحجم الكامل",foot:"© رزان الشمري · محللة بيانات"}
+        all:"الكل",live:"عرض",pic:"عرض",foot:"© رزان الشمري · محللة بيانات"}
   };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const $ = id => document.getElementById(id);
@@ -140,9 +142,9 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;text-align:center}
   $("liBtn").href = P.linkedin || "#";
   $("cvBtn").href = P.cv || "cv.pdf";
   if (P.email){ $("email").textContent = P.email; $("email").href = "mailto:" + P.email; }
-  if (P.phone){ $("phone").textContent = P.phone; $("phone").href = "tel:" + P.phone.replace(/\s/g,""); }
-  let lang = "en", active = "all";
-  try { lang = localStorage.getItem("lang") || ((navigator.language||"").startsWith("ar") ? "ar" : "en"); } catch(e){}
+  if (P.phone){ $("phone").textContent = P.phone; $("phone").href = "https://wa.me/" + P.phone.replace(/\D/g,""); $("phone").target = "_blank"; $("phone").rel = "noopener"; }
+  let lang = "en", active = "Power BI";
+  try { lang = localStorage.getItem("lang") === "ar" ? "ar" : "en"; } catch(e){}
   const tools = [...new Set(list.map(p => p.tool))];
   const title = p => lang==="ar" ? (p.ar||p.en) : (p.en||p.ar);
 
@@ -152,16 +154,15 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;text-align:center}
     document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t[el.dataset.i]; });
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===lang));
-    $("filters").innerHTML = [["all",t.all],...tools.map(x=>[x,x])].map(([k,l]) =>
+    $("filters").innerHTML = tools.map(x=>[x,x]).map(([k,l]) =>
       `<button data-k="${esc(k)}" aria-pressed="${k===active}">${esc(l)}</button>`).join("");
-    $("grid").innerHTML = list.map((p,i)=>({p,i})).filter(x => active==="all" || x.p.tool===active).map(({p,i}) => {
+    $("grid").innerHTML = list.map((p,i)=>({p,i})).filter(x => x.p.tool===active).map(({p,i}) => {
       const live = okUrl(p.embed);
       return `<article class="card">
         <button class="shot" data-n="${i}" aria-label="${esc(title(p))}"><img src="${esc(p.img)}" alt="${esc(title(p))}" loading="lazy"></button>
         <div class="body">
-          <span class="tag">${esc(p.tool)}</span>
           <h3>${esc(title(p))}</h3>
-          <button class="go${live?"":" ghost"}" data-n="${i}">${esc(live ? t.live : t.pic)}</button>
+          <button class="go" data-n="${i}">${esc(live ? t.live : t.pic)}</button>
         </div></article>`;
     }).join("");
   }
