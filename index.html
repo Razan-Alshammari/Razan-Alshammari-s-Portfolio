@@ -1,144 +1,202 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Razan Alshammari | Data Analyst Portfolio</title>
-<meta name="description" content="Interactive Power BI and Tableau dashboards by Razan Alshammari, Data Analyst (PL-300).">
+<meta name="description" content="Interactive Power BI, Tableau and Excel dashboards by Razan Alshammari, Data Analyst (PL&#8209;300).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#1240e0;--ink:#10131a;--mute:#4a5163;--zone:#eef2ff;--bg:#fff;--line:#d9dff0}
-@media(prefers-color-scheme:dark){:root{--ink:#e8ebf5;--mute:#a3abc2;--zone:#141a2e;--bg:#0a0d18;--line:#232b45}}
+:root{--gold:#d8b56e;--gold2:#f0d79c;--ink:#f3ede2;--mute:#b9b2a4;--navy:#0b1826;--card:rgba(13,27,42,.78);--line:rgba(216,181,110,.35)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;background:#0a1622 linear-gradient(180deg,#0d1c2b,#08121c)}
+.banner{position:relative;width:100%;aspect-ratio:1574/999;max-height:88vh;background:url("bg.jpg") center/cover no-repeat}
+.banner::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,#0d1c2b)}
+.banner .top{position:absolute;top:0;inset-inline:0;z-index:1;padding:16px max(4vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html[lang=ar] body{font-family:Tajawal,Inter,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0;color:var(--gold2)}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:Tajawal,sans-serif;font-weight:700}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-header{background:var(--blue);color:#fff;padding:56px 0 48px}
-header h1{font-size:clamp(34px,5vw,52px)}
-header .role{font-size:19px;margin:10px 0 18px;opacity:.92}
-header .links{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid #fff;color:#fff;text-decoration:none;font-weight:600}
-.btn.solid{background:#fff;color:var(--blue)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
-.stats div{background:var(--zone);padding:20px max(2vw,16px)}
-.stats b{display:block;font:600 28px "Space Grotesk",sans-serif;color:var(--blue)}
-@media(prefers-color-scheme:dark){.stats b{color:#8ea6ff}}
-.stats span{color:var(--mute);font-size:14px}
-main{padding:44px 0 64px}
-.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:22px}
-.bar h2{font-size:30px}
+.top{display:flex;justify-content:flex-end;padding:16px 0}
+.lang{display:flex;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:rgba(6,14,24,.6)}
+.lang button{min-height:40px;min-width:64px;border:0;background:none;color:var(--ink);font:600 14px Inter,Tajawal,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#13202e}
+.hero{padding:10px 0 34px}
+.hero h1{font-size:clamp(40px,6vw,68px)}
+.role{font-size:clamp(17px,2vw,21px);color:var(--ink);margin:10px 0 22px;max-width:720px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:1.5px solid var(--gold);color:var(--gold2);text-decoration:none;font-weight:600;background:rgba(6,14,24,.55)}
+.btn.solid{background:var(--gold);color:#13202e}
+.btn:hover{filter:brightness(1.1)}
+.contact{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;color:var(--mute);font-size:15px}
+.contact span{direction:ltr;unicode-bidi:embed}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:8px 0 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;backdrop-filter:blur(6px)}
+.stat b{display:block;font:600 34px "Cormorant Garamond",serif;color:var(--gold)}
+.stat span{color:var(--mute);font-size:14.5px}
+.sectors{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.skills span{background:rgba(216,181,110,.16);color:var(--gold2);font-weight:600}
+.sectors span{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:16px;background:rgba(6,14,24,.55)}
+main{padding:48px 0 30px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:14px}
+.bar h2{font-size:clamp(30px,4vw,40px)}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
-.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
-.thumb{aspect-ratio:16/9;background:var(--zone);display:grid;place-items:center;color:var(--blue);font:600 18px "Space Grotesk",sans-serif}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.meta{font-size:13px;color:var(--mute)}
-.card h3{font-size:20px}
-.card p{margin:0;color:var(--mute)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tags span{font-size:13px;padding:3px 10px;border-radius:12px;background:var(--zone)}
-.open{margin-top:6px;min-height:44px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
-.open:focus-visible,.btn:focus-visible,.filters button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
-dialog{width:min(1280px,96vw);height:min(860px,92vh);padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgba(5,8,20,.75)}
-.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.dh h3{font-size:18px}
-.close{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
-.frame{height:calc(100% - 69px)}
-.frame iframe{width:100%;height:100%;border:0}
+.filters button{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(6,14,24,.6);color:var(--ink);font:500 14px Inter,Tajawal,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--gold);color:#13202e;border-color:var(--gold)}
+.note{display:flex;gap:10px;align-items:flex-start;background:rgba(216,181,110,.12);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:22px;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.shot{display:block;width:calc(100% + 44px);margin:-22px -22px 4px;aspect-ratio:16/9;border:0;padding:0;background:#0d1c2b;cursor:pointer;overflow:hidden;border-radius:14px 14px 0 0;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .35s}
+.shot:hover img{transform:scale(1.04)}
+.shot::after{content:"▶";position:absolute;inset:auto 12px 12px auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#13202e;font-size:15px}
+html[dir=rtl] .shot::after{inset:auto auto 12px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;overflow:hidden;display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(6px);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.num{font:600 42px "Cormorant Garamond",serif;color:var(--gold);line-height:1}
+.tool{font-size:13px;color:var(--mute);letter-spacing:.02em}
+.card h3{font-size:24px}
+html[lang=ar] .card h3{font-size:20px}
+.btnopen{margin-top:auto;min-height:44px;border:0;border-radius:8px;background:var(--gold);color:#13202e;font:600 15px Inter,Tajawal,sans-serif;cursor:pointer}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+dialog{width:min(1320px,97vw);height:min(880px,94vh);padding:0;border:1px solid var(--line);border-radius:12px;background:#0b1826;color:var(--ink)}
+dialog::backdrop{background:rgba(3,8,14,.85)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:22px}
+.close{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.frame{height:calc(100% - 65px)}
+.frame iframe{width:100%;height:100%;border:0;background:#fff}
 .empty{padding:40px;text-align:center;color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:14px}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px;text-align:center}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>Razan Alshammari</h1>
-    <p class="role">Data Analyst · Power BI · SQL · Tableau — Microsoft Certified PL-300</p>
-    <div class="links">
-      <a class="btn solid" href="#work">View dashboards</a>
-      <a class="btn" href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="mailto:razanaljrwani@gmail.com">razanaljrwani@gmail.com</a>
+<header class="banner" role="img" aria-label="Razan Alshammari, Data Analyst">
+  <div class="top">
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button>
+      <button data-lang="ar" aria-pressed="false">عربي</button>
     </div>
   </div>
 </header>
+<div class="wrap">
+  <section class="hero">
+    <h1 class="sr" data-i="name">Razan Alshammari</h1>
+    <p class="role" data-i="role">Data Analyst · Power BI · SQL · Tableau · Excel — Microsoft Certified PL&#8209;300</p>
+    <div class="actions">
+      <a class="btn solid" id="cvBtn" href="cv.pdf" target="_blank" rel="noopener" data-i="cv">View my CV</a>
+      <a class="btn" id="liBtn" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="#work" data-i="see">View dashboards</a>
+    </div>
+    <div class="contact">
+      <span id="email"></span>
+      <span id="phone"></span>
+    </div>
+  </section>
 
-<section class="stats" aria-label="Highlights">
-  <div><b id="count">0</b><span>Interactive dashboards</span></div>
-  <div><b>13+</b><span>Departments served at KFMC</span></div>
-  <div><b>PL-300</b><span>Power BI Data Analyst</span></div>
-  <div><b>CBAHI · JCI</b><span>Quality KPI reporting</span></div>
-</section>
+  <section class="stats">
+    <div class="stat"><b>30+</b><span data-i="s1">Dashboards built across multiple sectors</span></div>
+    <div class="stat"><b>PL&#8209;300</b><span data-i="s2">Microsoft Certified Power BI Data Analyst</span></div>
+    <div class="stat"><b>10+</b><span data-i="s3">Tools and techniques in daily use</span></div>
+  </section>
+  <div class="sectors skills" id="skills"></div>
+  <div class="sectors" id="sectors"></div>
+</div>
 
 <main id="work">
   <div class="wrap">
     <div class="bar">
-      <h2>Interactive dashboards</h2>
+      <h2 data-i="work">Interactive dashboards</h2>
       <div class="filters" id="filters"></div>
     </div>
+    <p class="note" data-i="note">All data shown is fictional sample data for demonstration. No real or client information is published. Dashboards are view-only: they can be explored but not downloaded or edited.</p>
     <div class="grid" id="grid"></div>
   </div>
 </main>
+
+<footer data-i="foot">© Razan Alshammari · Click any dashboard to filter, drill down and explore.</footer>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <div class="dh"><h3 id="dlgTitle"></h3><button class="close" id="close" aria-label="Close">×</button></div>
   <div class="frame" id="frame"></div>
 </dialog>
 
-<footer><div class="wrap">Click any dashboard to explore it live: filter, drill down and hover. Data shown is sample or anonymized.</div></footer>
-
 <script src="projects.js"></script>
 <script>
 {
+  const T = {
+    en:{name:"Razan Alshammari",role:"Data Analyst · Power BI · SQL · Tableau · Excel — Microsoft Certified PL‑300",cv:"View my CV",see:"View dashboards",
+        s1:"Dashboards built across multiple sectors",s2:"Microsoft Certified Power BI Data Analyst",s3:"Tools and techniques in daily use",
+        work:"Interactive dashboards",note:"All data shown is fictional sample data for demonstration. No real or client information is published. Dashboards are view-only: they can be explored but not downloaded or edited.",
+        foot:"© Razan Alshammari · Click any dashboard to filter, drill down and explore.",all:"All",open:"Open dashboard",soon:"Live link coming soon.",
+        sectors:["Healthcare","Sales","Finance","Legal & Law Firms","Human Resources","Training & Development","Inventory & Warehousing","Procurement"]},
+    ar:{name:"رزان الشمري",role:"محللة بيانات · Power BI · SQL · Tableau · Excel — شهادة مايكروسوفت PL‑300",cv:"عرض السيرة الذاتية",see:"استعراض الأعمال",
+        s1:"داشبورد منفذة في قطاعات متعددة",s2:"محللة بيانات Power BI معتمدة من مايكروسوفت",s3:"أدوات وتقنيات أستخدمها يومياً",
+        work:"لوحات بيانات تفاعلية",note:"جميع البيانات المعروضة وهمية لأغراض العرض فقط، ولم يتم نشر أي معلومات حقيقية أو بيانات عملاء. اللوحات للعرض والتفاعل فقط، ولا يمكن تنزيلها أو تعديلها.",
+        foot:"© رزان الشمري · اضغط على أي لوحة للتصفية والتفاعل معها.",all:"الكل",open:"فتح اللوحة",soon:"سيتم إضافة الرابط قريباً.",
+        sectors:["الصحة","المبيعات","الإدارة المالية","الإدارة القانونية وشركات المحاماة","الموارد البشرية","التدريب والتطوير","إدارة المخزون والمستودعات","المشتريات"]}
+  };
+  const SKILLS = ["Power BI","SQL","DAX","Power Query","Python","Excel","Tableau","Data Modeling","ETL","Data Cleaning","Data Visualization","KPI Reporting"];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const grid = document.getElementById("grid"), filters = document.getElementById("filters");
-  const dlg = document.getElementById("dlg"), frame = document.getElementById("frame");
-  const list = (typeof PROJECTS !== "undefined" ? PROJECTS : []);
-  document.getElementById("count").textContent = list.length;
-  let active = "All";
-  const tools = ["All", ...new Set(list.map(p => p.tool))];
+  const P = typeof PROFILE !== "undefined" ? PROFILE : {};
+  const list = typeof PROJECTS !== "undefined" ? PROJECTS : [];
+  const $ = id => document.getElementById(id);
+  $("liBtn").href = P.linkedin || "#";
+  $("cvBtn").href = P.cv || "cv.pdf";
+  $("email").innerHTML = P.email ? `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>` : "";
+  $("phone").textContent = P.phone || "";
+  let lang = "en", active = "all";
+  try { lang = localStorage.getItem("lang") || (navigator.language||"").startsWith("ar") && "ar" || "en"; } catch(e){}
+  const tools = [...new Set(list.map(p => p.tool))];
 
-  function renderFilters(){
-    filters.innerHTML = tools.map(t => `<button aria-pressed="${t===active}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
-  }
   function render(){
-    const shown = list.map((p,i)=>({p,i})).filter(x => active==="All" || x.p.tool===active);
-    grid.innerHTML = shown.length ? shown.map(({p,i}) => `
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t[el.dataset.i]; });
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    $("skills").innerHTML = SKILLS.map(s => `<span>${esc(s)}</span>`).join("");
+    $("sectors").innerHTML = t.sectors.map(s => `<span>${esc(s)}</span>`).join("");
+    $("filters").innerHTML = [["all",t.all],...tools.map(x=>[x,x])].map(([k,l]) =>
+      `<button data-k="${esc(k)}" aria-pressed="${k===active}">${esc(l)}</button>`).join("");
+    const shown = list.map((p,i)=>({p,i})).filter(x => active==="all" || x.p.tool===active);
+    $("grid").innerHTML = shown.map(({p,i}) => `
       <article class="card">
-        <div class="thumb">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)} preview" loading="lazy">` : esc(p.tool)}</div>
-        <div class="body">
-          <div class="meta">${esc(p.tool)} · ${esc(p.sector)}</div>
-          <h3>${esc(p.title)}</h3>
-          <p>${esc(p.summary)}</p>
-          <div class="tags">${(p.skills||[]).map(s=>`<span>${esc(s)}</span>`).join("")}</div>
-          <button class="open" data-i="${i}">Open interactive dashboard</button>
-        </div>
-      </article>`).join("") : `<p class="empty">No dashboards yet.</p>`;
+        ${p.img ? `<button class="shot open" data-n="${i}" aria-label="${esc(t.open)}"><img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>` : ""}
+        <div class="num">${String(i+1).padStart(2,"0")}</div>
+        <div class="tool">${esc(p.tool)}${(lang==="ar"?p.sector_ar:p.sector_en) ? " · " + esc(lang==="ar"?p.sector_ar:p.sector_en) : ""}</div>
+        <h3>${esc(lang==="ar" ? (p.ar||p.en) : (p.en||p.ar))}</h3>
+        <button class="open btnopen" data-n="${i}">${esc(t.open)}</button>
+      </article>`).join("");
   }
-  filters.addEventListener("click", e => {
+  document.querySelector(".lang").addEventListener("click", e => {
     const b = e.target.closest("button"); if(!b) return;
-    active = b.dataset.t; renderFilters(); render();
+    lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch(e){}
+    render();
   });
-  grid.addEventListener("click", e => {
+  $("filters").addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return; active = b.dataset.k; render();
+  });
+  $("grid").addEventListener("click", e => {
     const b = e.target.closest(".open"); if(!b) return;
-    const p = list[+b.dataset.i];
-    document.getElementById("dlgTitle").textContent = p.title;
-    const ok = /^https:\/\/(app\.powerbi\.com|public\.tableau\.com)\//.test(p.embed);
-    frame.innerHTML = ok
-      ? `<iframe src="${esc(p.embed)}" title="${esc(p.title)}" allowfullscreen loading="lazy"></iframe>`
-      : `<p class="empty">Live link coming soon.</p>`;
-    dlg.showModal();
+    const p = list[+b.dataset.n];
+    $("dlgTitle").textContent = lang==="ar" ? (p.ar||p.en) : (p.en||p.ar);
+    const ok = /^https:\/\/(app\.powerbi\.com|public\.tableau\.com|onedrive\.live\.com|1drv\.ms|[\w-]+\.sharepoint\.com)\//.test(p.embed||"");
+    $("frame").innerHTML = ok
+      ? `<iframe src="${esc(p.embed)}" title="${esc(p.en)}" allowfullscreen></iframe>`
+      : `<p class="empty">${esc(T[lang].soon)}</p>`;
+    $("dlg").showModal();
   });
-  const shut = () => { dlg.close(); frame.innerHTML = ""; };
-  document.getElementById("close").addEventListener("click", shut);
-  dlg.addEventListener("click", e => { if(e.target === dlg) shut(); });
-  dlg.addEventListener("close", () => { frame.innerHTML = ""; });
-  renderFilters(); render();
+  const shut = () => $("dlg").close();
+  $("close").addEventListener("click", shut);
+  $("dlg").addEventListener("click", e => { if(e.target === $("dlg")) shut(); });
+  $("dlg").addEventListener("close", () => { $("frame").innerHTML = ""; });
+  render();
 }
 </script>
 </body>
