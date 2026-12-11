@@ -17,7 +17,7 @@ const PROFILE = {
 // ============================================================
 const PROJECTS = [
   // ---------- Power BI (تفاعلية) ----------
-  { img: "pbi-pharmacy.jpg",  tool: "Power BI", en: "Pharmacy Quality KPIs",            ar: "مؤشرات الجودة في قسم الصيدلة",  embed: "https://app.powerbi.com/view?r=eyJrIjoiMjZjZjYzMDUtOTFkMS00NTUwLWI5ZWMtNjBhZDJhYWQ4MGNjIiwidCI6IjNjMGEyNzljLTdiNjMtNDBjMi1iZDYyLTkyNzRiZTBmMTFlOSIsImMiOjl9" },
+  { img: "pbi-pharmacy.jpg",  tool: "Power BI", en: "Healthcare Quality", ar: "الجودة في الرعاية الصحية",  embed: "https://app.powerbi.com/view?r=eyJrIjoiMjZjZjYzMDUtOTFkMS00NTUwLWI5ZWMtNjBhZDJhYWQ4MGNjIiwidCI6IjNjMGEyNzljLTdiNjMtNDBjMi1iZDYyLTkyNzRiZTBmMTFlOSIsImMiOjl9" },
   { img: "pbi-complaints.jpg",  tool: "Power BI", en: "Complaints Analysis & Tracking",   ar: "تحليل ومتابعة الشكاوى",          embed: "https://app.powerbi.com/view?r=eyJrIjoiYjNhN2U2ZTAtZDRlYi00NWU0LTkwZmMtNTljMzYyZjAzYTU1IiwidCI6IjNjMGEyNzljLTdiNjMtNDBjMi1iZDYyLTkyNzRiZTBmMTFlOSIsImMiOjl9" },
   { img: "pbi-training.jpg",  tool: "Power BI", en: "Training & Development",           ar: "التدريب والتطوير",               embed: "https://app.powerbi.com/view?r=eyJrIjoiNGYwNDg2MDgtNTc2MS00ZWY0LWJhZDAtMzUxZjkxMjFlY2ZkIiwidCI6IjNjMGEyNzljLTdiNjMtNDBjMi1iZDYyLTkyNzRiZTBmMTFlOSIsImMiOjl9" },
   { img: "pbi-education.jpg",  tool: "Power BI", en: "Education Performance KPIs",       ar: "مؤشرات الأداء التعليمي",         embed: "https://app.powerbi.com/view?r=eyJrIjoiYTZkN2JlNDgtMDc2YS00MTkxLWI1YTktMWFhZjg3ZWQ4ZjhjIiwidCI6IjNjMGEyNzljLTdiNjMtNDBjMi1iZDYyLTkyNzRiZTBmMTFlOSIsImMiOjl9" },
